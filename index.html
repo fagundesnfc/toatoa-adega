@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tôa Tôa Adega e Tabacaria | Guaianazes – SP</title>
+  <meta name="description" content="Tôa Tôa Adega e Tabacaria em Guaianazes – SP. Cervejas geladas, destilados, vinhos, energéticos, gelo, carvão, essências, narguilés e acessórios. Aberto todos os dias. Fale pelo WhatsApp." />
+  <meta name="theme-color" content="#0B0B0B" />
+
+  <!-- Open Graph / redes sociais -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Tôa Tôa Adega e Tabacaria" />
+  <meta property="og:title" content="Tôa Tôa Adega e Tabacaria | Guaianazes – SP" />
+  <meta property="og:description" content="Bebidas geladas, destilados, vinhos, essências, narguilés e acessórios em Guaianazes. Aberto todos os dias, até 23h às sextas e sábados." />
+  <meta property="og:url" content="https://fagundesnfc.github.io/toatoa-adega/" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Favicon dourado -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0B'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23C9A24B' stroke-width='2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23C9A24B'%3ETT%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LiquorStore",
+    "name": "Tôa Tôa Adega e Tabacaria",
+    "url": "https://fagundesnfc.github.io/toatoa-adega/",
+    "telephone": "+55-11-94820-7202",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. Wilson Ackel, 345 - Guaianazes",
+      "addressLocality": "São Paulo",
+      "addressRegion": "SP",
+      "postalCode": "08440-270",
+      "addressCountry": "BR"
+    },
+    "hasMap": "https://maps.app.goo.gl/T2DBxBr9NBPkqDFD7",
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday","Monday","Tuesday","Wednesday","Thursday"], "opens": "11:00", "closes": "21:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "11:00", "closes": "23:00" }
+    ],
+    "sameAs": ["https://www.instagram.com/toatoadega"]
+  }
+  </script>
+
+  <style>
+    :root {
+      --preto: #0B0B0B;
+      --preto-2: #141414;
+      --preto-3: #1C1C1C;
+      --branco: #FFFFFF;
+      --texto-suave: rgba(255, 255, 255, 0.72);
+      --texto-fraco: rgba(255, 255, 255, 0.5);
+      --dourado: #C9A24B;
+      --dourado-claro: #E2C27A;
+      --dourado-escuro: #A9853A;
+      --dourado-fundo: rgba(201, 162, 75, 0.1);
+      --borda: rgba(201, 162, 75, 0.22);
+      --whatsapp: #25D366;
+      --whatsapp-escuro: #1EBE5A;
+      --sombra: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+      --sombra-dourada: 0 12px 32px -12px rgba(201, 162, 75, 0.45);
+      --display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--preto);
+      color: var(--branco);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.15; font-weight: 600; }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    :focus-visible { outline: 2px solid var(--dourado); outline-offset: 3px; border-radius: 6px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .pular { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--dourado); color: var(--preto); padding: .6rem 1rem; border-radius: 999px; font-weight: 600; }
+    .pular:focus { top: 1rem; }
+
+    svg.ic { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+
+    /* ---------- Layout base ---------- */
+    .container { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+    @media (min-width: 640px) { .container { padding: 0 1.5rem; } }
+    .section { padding: 4rem 0; }
+    @media (min-width: 640px) { .section { padding: 6rem 0; } }
+    .eyebrow {
+      display: inline-block; margin-bottom: .75rem;
+      font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--dourado);
+    }
+    .titulo { font-size: 1.9rem; }
+    @media (min-width: 640px) { .titulo { font-size: 2.5rem; } }
+    .cabecalho { max-width: 40rem; margin: 0 auto; text-align: center; }
+    .cabecalho p { margin-top: 1rem; color: var(--texto-suave); }
+    .divisor { width: 3.5rem; height: 2px; margin: 1.1rem auto 0; background: linear-gradient(90deg, transparent, var(--dourado), transparent); }
+
+    /* ---------- Botões ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+      min-height: 3.5rem; padding: .9rem 1.5rem; border-radius: 999px;
+      font-family: var(--sans); font-size: 1rem; font-weight: 600; letter-spacing: .01em;
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-ouro { background: linear-gradient(135deg, var(--dourado-claro), var(--dourado) 55%, var(--dourado-escuro)); color: var(--preto); box-shadow: var(--sombra-dourada); }
+    .btn-ouro:hover { box-shadow: 0 16px 36px -12px rgba(201, 162, 75, 0.65); }
+    .btn-contorno { background: rgba(255,255,255,0.02); color: var(--branco); border-color: var(--borda); }
+    .btn-contorno:hover { border-color: var(--dourado); color: var(--dourado-claro); background: var(--dourado-fundo); }
+    .btn-whatsapp { background: var(--whatsapp); color: #0B0B0B; box-shadow: 0 12px 30px -12px rgba(37,211,102,.55); }
+    .btn-whatsapp:hover { background: var(--whatsapp-escuro); }
+
+    /* ---------- Cabeçalho fixo ---------- */
+    .header {
+      position: fixed; inset: 0 0 auto 0; z-index: 50;
+      background: rgba(11, 11, 11, 0.6);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid transparent;
+      transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .header.rolou, .header.aberto { background: rgba(11, 11, 11, 0.95); border-bottom-color: var(--borda); box-shadow: var(--sombra); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
+    @media (min-width: 640px) { .header-inner { height: 5rem; } }
+    .marca { display: inline-flex; align-items: center; gap: .65rem; }
+    .marca-selo {
+      display: flex; align-items: center; justify-content: center;
+      width: 2.5rem; height: 2.5rem; border-radius: .7rem;
+      border: 1px solid var(--dourado); color: var(--dourado);
+      font-family: var(--display); font-weight: 700; font-size: 1rem;
+    }
+    .marca-texto { display: flex; flex-direction: column; line-height: 1; }
+    .marca-nome { font-family: var(--display); font-size: 1.35rem; font-weight: 600; color: var(--dourado); letter-spacing: .02em; }
+    .marca-sub { margin-top: .2rem; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--texto-suave); }
+
+    .nav { display: none; }
+    .nav ul { display: flex; gap: 1.75rem; font-size: .9rem; font-weight: 500; }
+    .nav a { color: var(--texto-suave); transition: color .2s; }
+    .nav a:hover { color: var(--dourado); }
+    .header-acoes { display: flex; align-items: center; gap: .5rem; }
+    .header-cta { display: none; min-height: 2.75rem; padding: .55rem 1.2rem; font-size: .9rem; }
+    @media (min-width: 640px) { .header-cta { display: inline-flex; } }
+    @media (min-width: 1024px) { .nav { display: block; } .btn-menu { display: none !important; } }
+    .btn-menu {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 2.9rem; height: 2.9rem; border-radius: 999px;
+      background: transparent; border: 0; color: var(--branco); cursor: pointer;
+    }
+    .btn-menu:hover { background: rgba(255,255,255,0.06); }
+    .btn-menu svg { width: 1.5rem; height: 1.5rem; }
+    .btn-menu .fechar { display: none; }
+    .header.aberto .btn-menu .abrir { display: none; }
+    .header.aberto .btn-menu .fechar { display: block; }
+    .menu-mobile { max-height: 0; overflow: hidden; transition: max-height .3s ease; border-top: 1px solid transparent; }
+    .header.aberto .menu-mobile { max-height: 30rem; border-top-color: var(--borda); }
+    .menu-mobile ul { display: flex; flex-direction: column; padding: .75rem 0; }
+    .menu-mobile a.link { display: block; padding: .85rem .75rem; border-radius: .8rem; font-weight: 500; }
+    .menu-mobile a.link:hover { background: var(--preto-3); color: var(--dourado); }
+    .menu-mobile .btn { width: 100%; margin-top: .5rem; }
+    @media (min-width: 1024px) { .menu-mobile { display: none; } }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; overflow: hidden; padding: 6.5rem 0 4rem; text-align: center; }
+    @media (min-width: 640px) { .hero { padding: 9rem 0 6rem; } }
+    .hero-brilho {
+      position: absolute; pointer-events: none; border-radius: 50%; filter: blur(70px);
+      background: radial-gradient(circle, rgba(201,162,75,0.28), transparent 70%);
+    }
+    .hero-brilho.um { width: 34rem; height: 34rem; top: -16rem; right: -14rem; }
+    .hero-brilho.dois { width: 26rem; height: 26rem; bottom: -14rem; left: -12rem; opacity: .6; }
+    .hero-inner { position: relative; display: flex; flex-direction: column; align-items: center; }
+    .local-tag {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .4rem 1rem; margin-bottom: 1.75rem; border-radius: 999px;
+      background: var(--preto-2); border: 1px solid var(--borda);
+      font-size: .8rem; font-weight: 500; color: var(--texto-suave);
+    }
+    .local-tag svg { width: 1rem; height: 1rem; color: var(--dourado); }
+
+    /* Espaço reservado para a logo (img/logo.png) */
+    .logo-box {
+      width: 8.5rem; height: 8.5rem; margin-bottom: 1.5rem; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      border: 1px solid var(--dourado);
+      background: radial-gradient(circle at 30% 25%, #1d1a12, var(--preto) 70%);
+      box-shadow: 0 0 0 6px rgba(201,162,75,0.07), var(--sombra-dourada);
+    }
+    @media (min-width: 640px) { .logo-box { width: 10rem; height: 10rem; } }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    .logo-box img[hidden] { display: none; }
+    .logo-box .monograma { font-family: var(--display); font-size: 2.6rem; font-weight: 700; color: var(--dourado); letter-spacing: .04em; }
+    .logo-box.tem-logo .monograma { display: none; }
+
+    .hero h1 {
+      font-size: 3.4rem; font-weight: 700; letter-spacing: .01em; line-height: 1;
+      background: linear-gradient(180deg, #F1D99A 0%, var(--dourado) 55%, var(--dourado-escuro) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    @media (min-width: 640px) { .hero h1 { font-size: 5rem; } }
+    @media (min-width: 1024px) { .hero h1 { font-size: 6rem; } }
+    .hero-sub {
+      margin-top: .9rem; font-family: var(--display); font-size: 1.3rem; font-style: italic; color: var(--branco);
+    }
+    @media (min-width: 640px) { .hero-sub { font-size: 1.7rem; } }
+    .hero-texto { max-width: 34rem; margin-top: 1.25rem; color: var(--texto-suave); font-size: 1.05rem; }
+
+    .status {
+      display: inline-flex; align-items: center; gap: .5rem;
+      margin-top: 1.5rem; padding: .45rem 1rem; border-radius: 999px;
+      font-size: .85rem; font-weight: 600;
+      border: 1px solid rgba(255,255,255,.12); background: var(--preto-2); color: var(--texto-suave);
+    }
+    .status .ponto { width: .55rem; height: .55rem; border-radius: 50%; background: var(--texto-fraco); }
+    .status.aberto { border-color: rgba(37,211,102,.4); background: rgba(37,211,102,.1); color: #7BE8A4; }
+    .status.aberto .ponto { background: var(--whatsapp); animation: pulsar 1.8s ease-in-out infinite; }
+    .status.fechado { border-color: rgba(239,68,68,.35); background: rgba(239,68,68,.08); color: #F7A1A1; }
+    .status.fechado .ponto { background: #EF4444; }
+    .status .detalhe { font-weight: 400; color: var(--texto-fraco); }
+    @keyframes pulsar { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+    .hero-botoes { display: grid; grid-template-columns: 1fr; gap: .75rem; width: 100%; max-width: 26rem; margin-top: 2rem; }
+    .hero-botoes .btn { min-height: 3.75rem; font-size: 1.05rem; }
+    @media (min-width: 640px) { .hero-botoes { grid-template-columns: 1fr 1fr; max-width: 40rem; } }
+
+    .destaques { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; width: 100%; max-width: 30rem; margin-top: 2.75rem; font-size: .85rem; }
+    .destaques dt { color: var(--texto-fraco); }
+    .destaques dd { margin: .15rem 0 0; font-family: var(--display); font-weight: 600; color: var(--dourado); font-size: 1rem; }
+
+    /* ---------- Cards de produtos ---------- */
+    .fundo-alt { background: var(--preto-2); border-top: 1px solid rgba(201,162,75,.08); border-bottom: 1px solid rgba(201,162,75,.08); }
+    .categorias { display: grid; gap: 1.5rem; margin-top: 3rem; }
+    @media (min-width: 900px) { .categorias { grid-template-columns: 1fr 1fr; } }
+    .categoria {
+      position: relative; overflow: hidden;
+      padding: 1.75rem 1.4rem; border-radius: 1.5rem;
+      background: linear-gradient(160deg, var(--preto-3), var(--preto) 80%);
+      border: 1px solid var(--borda); box-shadow: var(--sombra);
+    }
+    @media (min-width: 640px) { .categoria { padding: 2.25rem 2rem; } }
+    .categoria::before {
+      content: ""; position: absolute; top: -6rem; right: -6rem; width: 14rem; height: 14rem; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,162,75,.16), transparent 70%); pointer-events: none;
+    }
+    .categoria-topo { position: relative; display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .categoria-icone {
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 3.25rem; height: 3.25rem; border-radius: 1rem;
+      background: var(--dourado-fundo); color: var(--dourado); border: 1px solid var(--borda);
+    }
+    .categoria-icone svg { width: 1.6rem; height: 1.6rem; }
+    .categoria h3 { font-size: 1.75rem; color: var(--dourado); }
+    .categoria-topo p { font-size: .9rem; color: var(--texto-suave); }
+    .itens { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .item {
+      display: flex; align-items: center; gap: .7rem;
+      padding: .9rem .9rem; border-radius: 1rem;
+      background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.07);
+      font-weight: 500; font-size: .95rem; line-height: 1.3;
+      transition: border-color .2s, background-color .2s, transform .2s;
+    }
+    .item:hover { border-color: var(--borda); background: var(--dourado-fundo); transform: translateY(-2px); }
+    .item svg { width: 1.3rem; height: 1.3rem; color: var(--dourado); }
+    .centro { margin-top: 3rem; text-align: center; }
+
+    /* ---------- Horário + Localização ---------- */
+    .grade-contato { display: grid; gap: 1.5rem; margin-top: 3rem; }
+    @media (min-width: 1024px) { .grade-contato { grid-template-columns: .85fr 1.15fr; } }
+    .card {
+      border-radius: 1.5rem; background: var(--preto-2); border: 1px solid var(--borda); box-shadow: var(--sombra);
+    }
+    .card-horario { display: flex; flex-direction: column; gap: 1.5rem; padding: 1.5rem; }
+    @media (min-width: 640px) { .card-horario { padding: 2rem; } }
+    .card-horario-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+    .card-horario h3 { display: flex; align-items: center; gap: .55rem; font-size: 1.3rem; }
+    .card-horario h3 svg { color: var(--dourado); }
+    .card-horario .status { margin-top: 0; font-size: .75rem; padding: .3rem .8rem; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0 .25rem; font-size: .95rem; }
+    th, td { padding: .7rem .85rem; font-weight: 400; color: var(--texto-suave); }
+    th { text-align: left; }
+    td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tr.hoje th, tr.hoje td { background: var(--dourado-fundo); color: var(--branco); font-weight: 600; }
+    tr.hoje th { border-radius: .8rem 0 0 .8rem; box-shadow: inset 3px 0 0 var(--dourado); }
+    tr.hoje td { border-radius: 0 .8rem .8rem 0; color: var(--dourado-claro); }
+    .selo-hoje {
+      display: inline-block; margin-left: .5rem; padding: .1rem .5rem; border-radius: 999px;
+      background: var(--dourado); color: var(--preto);
+      font-size: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; vertical-align: middle;
+    }
+    .info-contato { display: flex; flex-direction: column; gap: .85rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.08); font-size: .95rem; }
+    .info-contato p { display: flex; gap: .75rem; color: var(--texto-suave); }
+    .info-contato svg { color: var(--dourado); margin-top: .15rem; }
+    .info-contato a:hover { color: var(--dourado); }
+    .card-mapa { overflow: hidden; min-height: 340px; display: flex; }
+    .card-mapa iframe { width: 100%; min-height: 340px; border: 0; filter: grayscale(.35) contrast(1.05); }
+
+    /* ---------- CTA final ---------- */
+    .cta { padding: 4rem 0; }
+    .cta-box {
+      position: relative; overflow: hidden; text-align: center;
+      padding: 3rem 1.5rem; border-radius: 2rem;
+      background: linear-gradient(160deg, #17140D, var(--preto) 75%);
+      border: 1px solid var(--dourado);
+    }
+    @media (min-width: 640px) { .cta-box { padding: 4rem 3rem; } }
+    .cta-box .brilho { position: absolute; width: 16rem; height: 16rem; border-radius: 50%; filter: blur(60px); background: rgba(201,162,75,.25); pointer-events: none; }
+    .cta-box .brilho.a { top: -6rem; right: -5rem; }
+    .cta-box .brilho.b { bottom: -7rem; left: -5rem; opacity: .6; }
+    .cta-box h2 { position: relative; font-size: 2rem; }
+    @media (min-width: 640px) { .cta-box h2 { font-size: 2.5rem; } }
+    .cta-box h2 span { color: var(--dourado); }
+    .cta-box p { position: relative; max-width: 34rem; margin: 1rem auto 0; color: var(--texto-suave); }
+    .cta-box .btn { position: relative; margin-top: 2rem; }
+    .cta-box .tel { margin-top: 1rem; font-size: .9rem; color: var(--texto-fraco); }
+
+    /* ---------- Rodapé ---------- */
+    .footer { background: #070707; border-top: 1px solid var(--borda); color: var(--texto-suave); }
+    .footer-grade { display: grid; gap: 2.5rem; padding: 3.5rem 0; }
+    @media (min-width: 640px) { .footer-grade { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .footer-grade { grid-template-columns: 1.2fr 1fr 1fr; } }
+    .footer h2 { font-size: 1.1rem; color: var(--branco); margin-bottom: 1rem; }
+    .footer p, .footer li, .footer address { font-size: .92rem; font-style: normal; }
+    .footer .descricao { margin-top: 1rem; max-width: 22rem; }
+    .sociais { display: flex; gap: .75rem; margin-top: 1.25rem; }
+    .sociais a {
+      display: flex; align-items: center; justify-content: center;
+      width: 2.75rem; height: 2.75rem; border-radius: 50%;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); color: var(--branco);
+      transition: background-color .2s, color .2s, border-color .2s;
+    }
+    .sociais a:hover { background: var(--dourado); color: var(--preto); border-color: var(--dourado); }
+    .footer address p + p { margin-top: .6rem; }
+    .footer a.link:hover { color: var(--dourado); }
+    .footer ul li { display: flex; justify-content: space-between; gap: 1rem; }
+    .footer ul li + li { margin-top: .5rem; }
+    .footer ul li span:last-child { color: var(--branco); font-variant-numeric: tabular-nums; }
+    .aviso {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 1.5rem 0 6rem; text-align: center; font-size: .8rem; color: var(--texto-fraco);
+    }
+    @media (min-width: 640px) { .aviso { padding-bottom: 1.5rem; } }
+    .aviso strong { display: block; margin-bottom: .4rem; color: var(--dourado); font-weight: 600; letter-spacing: .02em; font-size: .85rem; }
+
+    /* ---------- WhatsApp flutuante ---------- */
+    .wpp-flutuante {
+      position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40;
+      display: flex; align-items: center; justify-content: center;
+      width: 3.6rem; height: 3.6rem; border-radius: 50%;
+      background: var(--whatsapp); color: #fff;
+      box-shadow: 0 10px 30px -6px rgba(37,211,102,.6);
+      transition: transform .2s, background-color .2s;
+    }
+    .wpp-flutuante:hover { transform: scale(1.06); background: var(--whatsapp-escuro); }
+    .wpp-flutuante::before {
+      content: ""; position: absolute; inset: 0; border-radius: 50%;
+      background: var(--whatsapp); opacity: .25; animation: ping 2.5s cubic-bezier(0,0,.2,1) infinite;
+    }
+    .wpp-flutuante svg { position: relative; width: 1.9rem; height: 1.9rem; }
+    @media (min-width: 640px) { .wpp-flutuante { right: 1.5rem; bottom: 1.5rem; width: 4rem; height: 4rem; } }
+    @keyframes ping { 75%, 100% { transform: scale(1.8); opacity: 0; } }
+
+    /* ---------- Animação de entrada ---------- */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visivel { opacity: 1; transform: none; }
+    .sem-js .reveal { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="sem-js">
+  <a href="#conteudo" class="pular">Pular para o conteúdo</a>
+
+  <!-- ========== CABEÇALHO ========== -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#inicio" class="marca" aria-label="Tôa Tôa Adega e Tabacaria – início">
+        <span class="marca-selo" aria-hidden="true">TT</span>
+        <span class="marca-texto">
+          <span class="marca-nome">Tôa Tôa</span>
+          <span class="marca-sub">Adega e Tabacaria</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Menu principal">
+        <ul>
+          <li><a href="#produtos">O que você encontra</a></li>
+          <li><a href="#horarios">Horários</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-acoes">
+        <a href="https://wa.me/5511948207202?text=Olá!%20Vim%20pelo%20site%20da%20Tôa%20Tôa" target="_blank" rel="noopener noreferrer" class="btn btn-ouro header-cta">
+          <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+          Chamar no WhatsApp
+        </a>
+        <button type="button" class="btn-menu" id="btn-menu" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
+          <svg class="abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          <svg class="fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="menu-mobile" id="menu-mobile" aria-label="Menu principal (celular)">
+      <ul class="container">
+        <li><a class="link" href="#produtos">O que você encontra</a></li>
+        <li><a class="link" href="#horarios">Horários</a></li>
+        <li><a class="link" href="#localizacao">Localização</a></li>
+        <li>
+          <a href="https://wa.me/5511948207202?text=Olá!%20Vim%20pelo%20site%20da%20Tôa%20Tôa" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+            Chamar no WhatsApp
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="inicio">
+      <div class="hero-brilho um" aria-hidden="true"></div>
+      <div class="hero-brilho dois" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <p class="local-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-local" /></svg>
+          Guaianazes · São Paulo – SP
+        </p>
+
+        <!-- Espaço da logo: basta enviar o arquivo img/logo.png -->
+        <div class="logo-box" id="logo-box">
+          <img src="img/logo.png" alt="Logo da Tôa Tôa Adega e Tabacaria" width="160" height="160" id="logo-img" hidden />
+          <span class="monograma" aria-hidden="true">TT</span>
+        </div>
+
+        <h1>Tôa Tôa</h1>
+        <p class="hero-sub">Adega e Tabacaria</p>
+        <p class="hero-texto">Bebida gelada, destilados, vinhos e tudo para o seu narguilé, pertinho de você em Guaianazes.</p>
+
+        <p class="status" id="status-hero" aria-live="polite">
+          <span class="ponto" aria-hidden="true"></span>
+          <span class="rotulo">Verificando horário…</span>
+          <span class="detalhe"></span>
+        </p>
+
+        <div class="hero-botoes">
+          <a href="https://wa.me/5511948207202?text=Olá!%20Vim%20pelo%20site%20da%20Tôa%20Tôa" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+            WhatsApp
+          </a>
+          <a href="https://www.instagram.com/toatoadega" target="_blank" rel="noopener noreferrer" class="btn btn-ouro">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-instagram" /></svg>
+            Instagram
+          </a>
+          <a href="https://maps.app.goo.gl/T2DBxBr9NBPkqDFD7" target="_blank" rel="noopener noreferrer" class="btn btn-contorno">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color:var(--dourado)"><use href="#i-estrela" /></svg>
+            Avaliações no Google
+          </a>
+          <a href="https://maps.app.goo.gl/T2DBxBr9NBPkqDFD7" target="_blank" rel="noopener noreferrer" class="btn btn-contorno">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--dourado)"><use href="#i-local" /></svg>
+            Como chegar
+          </a>
+        </div>
+
+        <dl class="destaques">
+          <div><dt>Aberto</dt><dd>Todos os dias</dd></div>
+          <div><dt>Sex. e sáb.</dt><dd>até 23h</dd></div>
+          <div><dt>Bebida</dt><dd>Gelada</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ========== O QUE VOCÊ ENCONTRA ========== -->
+    <section class="section fundo-alt" id="produtos">
+      <div class="container">
+        <div class="cabecalho reveal">
+          <span class="eyebrow">O que você encontra</span>
+          <h2 class="titulo">Tudo para o seu rolê, em um só lugar</h2>
+          <div class="divisor" aria-hidden="true"></div>
+          <p>Da cerveja trincando ao narguilé montado: passa aqui ou chama no WhatsApp para saber o que tem hoje.</p>
+        </div>
+
+        <div class="categorias">
+          <!-- Adega -->
+          <article class="categoria reveal">
+            <div class="categoria-topo">
+              <span class="categoria-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4M10.5 2v4.2c0 .6-.3 1.1-.7 1.5C8.7 8.6 8 10 8 11.5V20a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-8.5c0-1.5-.7-2.9-1.8-3.8-.4-.4-.7-.9-.7-1.5V2" /><path d="M8 13h8M8 18h8" /></svg>
+              </span>
+              <div>
+                <h3>Adega</h3>
+                <p>Bebidas geladas e tudo para a resenha</p>
+              </div>
+            </div>
+            <ul class="itens">
+              <li class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h9v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8Z" /><path d="M15 10h1.5a2.5 2.5 0 0 1 0 5H15" /><path d="M6 8a2.5 2.5 0 0 1 2-4 3 3 0 0 1 5 0 2.5 2.5 0 0 1 2 4" /></svg>Cervejas</li>
+              <li class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6v3l2 3v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V8l2-3V2Z" /><path d="M7 12h10" /></svg>Destilados</li>
+              <li class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-.5 5a4.5 4.5 0 0 1-9 0L7 3Z" /><path d="M12 12.5V20M8.5 21h7" /></svg>Vinhos</li>
+              <li class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" /></svg>Energéticos</li>
+              <li class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="3" /><path d="M7 8h10M10 13h4" /></svg>Refrigerantes</li>
+              <li class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11" /><path d="M9.5 3.5 12 5l2.5-1.5M9.5 20.5 12 19l2.5 1.5" /></svg>Gelo</li>
+              <li class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.5 0-3.3-2-5.2-3.5-7-.4 1.7-1.4 2.8-2.5 3.2.3-3.3-1-6.6-4-9.7.1 3.6-1.7 5.8-3.3 7.9C4.8 11.2 5 13.6 5 15.5 5 19.3 8 22 12 22Z" /></svg>Carvão</li>
+            </ul>
+          </article>
+
+          <!-- Tabacaria -->
+          <article class="categoria reveal" style="transition-delay:100ms">
+            <div class="categoria-topo">
+              <span class="categoria-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1 3h-4L9 3Z" /><path d="M12 6v5" /><path d="M8 11h8" /><path d="M12 11v2" /><path d="M7.5 17a4.5 4.5 0 1 0 9 0c0-2-1.5-3.5-4.5-4-3 .5-4.5 2-4.5 4Z" /><path d="M16 15c2 0 3 1 3.5 3" /></svg>
+              </span>
+              <div>
+                <h3>Tabacaria</h3>
+                <p>Tudo para o narguilé e muito mais</p>
+              </div>
+            </div>
+            <ul class="itens">
+              <li class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14l-1 10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 9Z" /><path d="M9 9c0-3 1-5 3-6 2 1 3 3 3 6" /></svg>Essências</li>
+              <li class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l-1 3h-4L9 3Z" /><path d="M12 6v6M8.5 12h7" /><path d="M7.5 17.5a4.5 4.5 0 1 0 9 0c0-2-1.5-3.5-4.5-4-3 .5-4.5 2-4.5 4Z" /></svg>Narguilés e acessórios</li>
+              <li class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="7" height="7" rx="1.5" /><rect x="13" y="9" width="7" height="7" rx="1.5" /><path d="M7.5 6c0-1 .7-1.5.7-2.5M16.5 6c0-1 .7-1.5.7-2.5" /></svg>Carvão para narguilé</li>
+              <li class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v10H4z" /><path d="M4 11h16M8 7v10" /></svg>Sedas e acessórios</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="centro">
+          <a href="https://wa.me/5511948207202?text=Olá!%20Vim%20pelo%20site%20da%20Tôa%20Tôa" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+            Consultar disponibilidade
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== HORÁRIOS E LOCALIZAÇÃO ========== -->
+    <section class="section" id="horarios" aria-labelledby="titulo-horarios">
+      <div class="container">
+        <div class="cabecalho reveal">
+          <span class="eyebrow">Horários e localização</span>
+          <h2 class="titulo" id="titulo-horarios">Passa aqui em Guaianazes</h2>
+          <div class="divisor" aria-hidden="true"></div>
+        </div>
+
+        <div class="grade-contato" id="localizacao">
+          <div class="card card-horario reveal">
+            <div class="card-horario-topo">
+              <h3>
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                Horário de funcionamento
+              </h3>
+              <span class="status" id="status-card" aria-live="polite">
+                <span class="ponto" aria-hidden="true"></span>
+                <span class="rotulo">…</span>
+              </span>
+            </div>
+
+            <table>
+              <caption class="sr-only">Horário de funcionamento da Tôa Tôa</caption>
+              <tbody id="tabela-horarios">
+                <tr data-dia="0"><th scope="row">Domingo</th><td>11h – 21h</td></tr>
+                <tr data-dia="1"><th scope="row">Segunda-feira</th><td>11h – 21h</td></tr>
+                <tr data-dia="2"><th scope="row">Terça-feira</th><td>11h – 21h</td></tr>
+                <tr data-dia="3"><th scope="row">Quarta-feira</th><td>11h – 21h</td></tr>
+                <tr data-dia="4"><th scope="row">Quinta-feira</th><td>11h – 21h</td></tr>
+                <tr data-dia="5"><th scope="row">Sexta-feira</th><td>11h – 23h</td></tr>
+                <tr data-dia="6"><th scope="row">Sábado</th><td>11h – 23h</td></tr>
+              </tbody>
+            </table>
+
+            <div class="info-contato">
+              <p>
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-local" /></svg>
+                <span>R. Wilson Ackel, 345 – Guaianazes<br />São Paulo – SP, 08440-270</span>
+              </p>
+              <p>
+                <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+                <a href="https://wa.me/5511948207202?text=Olá!%20Vim%20pelo%20site%20da%20Tôa%20Tôa" target="_blank" rel="noopener noreferrer">(11) 94820-7202</a>
+              </p>
+            </div>
+
+            <a href="https://maps.app.goo.gl/T2DBxBr9NBPkqDFD7" target="_blank" rel="noopener noreferrer" class="btn btn-ouro">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-local" /></svg>
+              Como chegar
+            </a>
+          </div>
+
+          <div class="card card-mapa reveal" style="transition-delay:100ms">
+            <iframe
+              title="Mapa: R. Wilson Ackel, 345 - Guaianazes, São Paulo - SP"
+              src="https://www.google.com/maps?q=R.%20Wilson%20Ackel%2C%20345%20-%20Guaianazes%2C%20S%C3%A3o%20Paulo%20-%20SP&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA FINAL ========== -->
+    <section class="cta" aria-labelledby="cta-titulo">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="brilho a" aria-hidden="true"></div>
+          <div class="brilho b" aria-hidden="true"></div>
+          <h2 id="cta-titulo">Bateu a vontade? <span>Chama a Tôa Tôa.</span></h2>
+          <p>Fale com a gente pelo WhatsApp para saber o que tem disponível hoje.</p>
+          <a href="https://wa.me/5511948207202?text=Olá!%20Vim%20pelo%20site%20da%20Tôa%20Tôa" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+            Chamar no WhatsApp
+          </a>
+          <p class="tel">(11) 94820-7202</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== RODAPÉ ========== -->
+  <footer class="footer">
+    <div class="container footer-grade">
+      <div>
+        <a href="#inicio" class="marca" aria-label="Tôa Tôa Adega e Tabacaria – voltar ao topo">
+          <span class="marca-selo" aria-hidden="true">TT</span>
+          <span class="marca-texto">
+            <span class="marca-nome">Tôa Tôa</span>
+            <span class="marca-sub">Adega e Tabacaria</span>
+          </span>
+        </a>
+        <p class="descricao">Adega e tabacaria em Guaianazes, zona leste de São Paulo.</p>
+        <div class="sociais">
+          <a href="https://www.instagram.com/toatoadega" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Tôa Tôa (@toatoadega)">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-instagram" /></svg>
+          </a>
+          <a href="https://wa.me/5511948207202?text=Olá!%20Vim%20pelo%20site%20da%20Tôa%20Tôa" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da Tôa Tôa">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h2>Contato</h2>
+        <address>
+          <p>R. Wilson Ackel, 345 – Guaianazes<br />São Paulo – SP, 08440-270</p>
+          <p><a class="link" href="https://wa.me/5511948207202?text=Olá!%20Vim%20pelo%20site%20da%20Tôa%20Tôa" target="_blank" rel="noopener noreferrer">WhatsApp: (11) 94820-7202</a></p>
+          <p><a class="link" href="https://www.instagram.com/toatoadega" target="_blank" rel="noopener noreferrer">Instagram: @toatoadega</a></p>
+        </address>
+      </div>
+
+      <div>
+        <h2>Horários</h2>
+        <ul>
+          <li><span>Domingo a quinta</span><span>11h – 21h</span></li>
+          <li><span>Sexta e sábado</span><span>11h – 23h</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="aviso">
+      <div class="container">
+        <strong>Venda proibida para menores de 18 anos. Beba com moderação.</strong>
+        © <span id="ano">2026</span> Tôa Tôa Adega e Tabacaria
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flutuante -->
+  <a href="https://wa.me/5511948207202?text=Olá!%20Vim%20pelo%20site%20da%20Tôa%20Tôa" target="_blank" rel="noopener noreferrer" class="wpp-flutuante" aria-label="Falar com a Tôa Tôa pelo WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+  </a>
+
+  <!-- Ícones reutilizáveis -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.35-.2-3.56.93.95-3.47-.22-.36A9.43 9.43 0 0 1 2.6 12.05c0-5.2 4.24-9.44 9.46-9.44 2.52 0 4.9.99 6.68 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.2-4.24 9.44-9.45 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.05c0 2 .52 3.96 1.52 5.68L.58 23.62l6.03-1.58a11.33 11.33 0 0 0 5.43 1.38h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.32-8.03" /></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" /></symbol>
+    <symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></symbol>
+    <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9L12 2.8Z" /></symbol>
+  </svg>
+
+  <script>
+    (function () {
+      document.body.classList.remove('sem-js');
+
+      /* ---------- Horários (0 = domingo) em minutos ---------- */
+      var HORARIOS = {
+        0: [11 * 60, 21 * 60], 1: [11 * 60, 21 * 60], 2: [11 * 60, 21 * 60],
+        3: [11 * 60, 21 * 60], 4: [11 * 60, 21 * 60],
+        5: [11 * 60, 23 * 60], 6: [11 * 60, 23 * 60]
+      };
+      var NOMES = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+      var DIAS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+      /* Dia da semana e minutos desde a meia-noite no fuso de São Paulo */
+      function agoraEmSaoPaulo() {
+        try {
+          var partes = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+          }).formatToParts(new Date());
+          var get = function (t) { var p = partes.find(function (x) { return x.type === t; }); return p ? p.value : '0'; };
+          return { dia: DIAS[get('weekday')], minutos: Number(get('hour')) % 24 * 60 + Number(get('minute')) };
+        } catch (e) {
+          var d = new Date(Date.now() - 3 * 3600 * 1000); // fallback: UTC-3
+          return { dia: d.getUTCDay(), minutos: d.getUTCHours() * 60 + d.getUTCMinutes() };
+        }
+      }
+
+      function hora(min) { return Math.floor(min / 60) + 'h'; }
+
+      function atualizar() {
+        var agora = agoraEmSaoPaulo();
+        var h = HORARIOS[agora.dia];
+        var aberto = agora.minutos >= h[0] && agora.minutos < h[1];
+        var detalhe;
+        if (aberto) {
+          detalhe = '· fecha às ' + hora(h[1]);
+        } else if (agora.minutos < h[0]) {
+          detalhe = '· abre hoje às ' + hora(h[0]);
+        } else {
+          var amanha = (agora.dia + 1) % 7;
+          detalhe = '· abre amanhã às ' + hora(HORARIOS[amanha][0]);
+        }
+
+        ['status-hero', 'status-card'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.classList.toggle('aberto', aberto);
+          el.classList.toggle('fechado', !aberto);
+          el.querySelector('.rotulo').textContent = aberto ? 'Aberto agora' : 'Fechado agora';
+          var det = el.querySelector('.detalhe');
+          if (det) det.textContent = detalhe;
+        });
+
+        var linhas = document.querySelectorAll('#tabela-horarios tr');
+        linhas.forEach(function (tr) {
+          var hoje = Number(tr.getAttribute('data-dia')) === agora.dia;
+          tr.classList.toggle('hoje', hoje);
+          if (hoje) tr.setAttribute('aria-current', 'date'); else tr.removeAttribute('aria-current');
+          var th = tr.querySelector('th');
+          var selo = th.querySelector('.selo-hoje');
+          if (hoje && !selo) {
+            selo = document.createElement('span');
+            selo.className = 'selo-hoje';
+            selo.textContent = 'Hoje';
+            th.appendChild(selo);
+          } else if (!hoje && selo) {
+            selo.remove();
+          }
+        });
+      }
+      atualizar();
+      setInterval(atualizar, 60 * 1000);
+
+      /* ---------- Logo (img/logo.png): aparece só se o arquivo existir ---------- */
+      var logo = document.getElementById('logo-img');
+      var logoBox = document.getElementById('logo-box');
+      function mostrarLogo() { logo.hidden = false; logoBox.classList.add('tem-logo'); }
+      if (logo.complete && logo.naturalWidth > 0) mostrarLogo();
+      else logo.addEventListener('load', mostrarLogo);
+
+      /* ---------- Cabeçalho e menu mobile ---------- */
+      var header = document.getElementById('header');
+      var btnMenu = document.getElementById('btn-menu');
+      function aoRolar() { header.classList.toggle('rolou', window.scrollY > 10); }
+      aoRolar();
+      window.addEventListener('scroll', aoRolar, { passive: true });
+
+      function setMenu(aberto) {
+        header.classList.toggle('aberto', aberto);
+        btnMenu.setAttribute('aria-expanded', String(aberto));
+        btnMenu.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+      }
+      btnMenu.addEventListener('click', function () { setMenu(!header.classList.contains('aberto')); });
+      document.querySelectorAll('#menu-mobile a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+      /* ---------- Animação de entrada ao rolar ---------- */
+      var reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) { el.classList.add('visivel'); });
+      } else {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('visivel'); obs.unobserve(e.target); }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(function (el) { obs.observe(el); });
+      }
+
+      document.getElementById('ano').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
