@@ -355,20 +355,25 @@
 
     /* ---------- WhatsApp flutuante ---------- */
     .wpp-flutuante {
-      position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40;
+      position: fixed; right: 1rem; bottom: 1rem; z-index: 40;
       display: flex; align-items: center; justify-content: center;
-      width: 3.6rem; height: 3.6rem; border-radius: 50%;
+      width: 3.1rem; height: 3.1rem; border-radius: 50%;
       background: var(--whatsapp); color: #fff;
       box-shadow: 0 10px 30px -6px rgba(37,211,102,.6);
-      transition: transform .2s, background-color .2s;
+      opacity: 0; visibility: hidden; transform: translateY(1rem) scale(.9); pointer-events: none;
+      transition: opacity .3s ease, transform .3s ease, visibility .3s, background-color .2s;
     }
-    .wpp-flutuante:hover { transform: scale(1.06); background: var(--whatsapp-escuro); }
+    .wpp-flutuante.visivel { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+    .wpp-flutuante.visivel:hover { transform: scale(1.06); background: var(--whatsapp-escuro); }
     .wpp-flutuante::before {
       content: ""; position: absolute; inset: 0; border-radius: 50%;
       background: var(--whatsapp); opacity: .25; animation: ping 2.5s cubic-bezier(0,0,.2,1) infinite;
     }
-    .wpp-flutuante svg { position: relative; width: 1.9rem; height: 1.9rem; }
-    @media (min-width: 640px) { .wpp-flutuante { right: 1.5rem; bottom: 1.5rem; width: 4rem; height: 4rem; } }
+    .wpp-flutuante svg { position: relative; width: 1.6rem; height: 1.6rem; }
+    @media (min-width: 640px) {
+      .wpp-flutuante { right: 1.5rem; bottom: 1.5rem; width: 4rem; height: 4rem; }
+      .wpp-flutuante svg { width: 1.9rem; height: 1.9rem; }
+    }
     @keyframes ping { 75%, 100% { transform: scale(1.8); opacity: 0; } }
 
     /* ---------- Animação de entrada ---------- */
@@ -680,7 +685,7 @@
   </footer>
 
   <!-- WhatsApp flutuante -->
-  <a href="https://wa.me/5511948207202?text=Olá!%20Vim%20pelo%20site%20da%20Tôa%20Tôa" target="_blank" rel="noopener noreferrer" class="wpp-flutuante" aria-label="Falar com a Tôa Tôa pelo WhatsApp">
+  <a href="https://wa.me/5511948207202?text=Olá!%20Vim%20pelo%20site%20da%20Tôa%20Tôa" target="_blank" rel="noopener noreferrer" class="wpp-flutuante" id="wpp-flutuante" aria-hidden="true" tabindex="-1" aria-label="Falar com a Tôa Tôa pelo WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-whatsapp" /></svg>
   </a>
 
@@ -775,9 +780,34 @@
       /* ---------- Cabeçalho e menu mobile ---------- */
       var header = document.getElementById('header');
       var btnMenu = document.getElementById('btn-menu');
-      function aoRolar() { header.classList.toggle('rolou', window.scrollY > 10); }
+      var wpp = document.getElementById('wpp-flutuante');
+      var heroBotoes = document.querySelector('.hero-botoes');
+      var outrosBotoes = document.querySelectorAll('main a.btn, footer .sociais a');
+      /* Área ocupada pelo botão flutuante (com folga de 8px); some se algum botão passar por baixo */
+      function cobreAlgumBotao() {
+        var cs = getComputedStyle(wpp), folga = 8;
+        var lado = parseFloat(cs.width);
+        var dir = window.innerWidth - parseFloat(cs.right) + folga;
+        var esq = dir - lado - folga * 2;
+        var baixo = window.innerHeight - parseFloat(cs.bottom) + folga;
+        var cima = baixo - lado - folga * 2;
+        for (var i = 0; i < outrosBotoes.length; i++) {
+          var r = outrosBotoes[i].getBoundingClientRect();
+          if (r.width && r.left < dir && r.right > esq && r.top < baixo && r.bottom > cima) return true;
+        }
+        return false;
+      }
+      function aoRolar() {
+        header.classList.toggle('rolou', window.scrollY > 10);
+        /* WhatsApp flutuante só aparece depois que os botões do topo saem da tela */
+        var mostrar = heroBotoes.getBoundingClientRect().bottom < 0 && !cobreAlgumBotao();
+        wpp.classList.toggle('visivel', mostrar);
+        if (mostrar) { wpp.removeAttribute('aria-hidden'); wpp.removeAttribute('tabindex'); }
+        else { wpp.setAttribute('aria-hidden', 'true'); wpp.setAttribute('tabindex', '-1'); }
+      }
       aoRolar();
       window.addEventListener('scroll', aoRolar, { passive: true });
+      window.addEventListener('resize', aoRolar);
 
       function setMenu(aberto) {
         header.classList.toggle('aberto', aberto);
