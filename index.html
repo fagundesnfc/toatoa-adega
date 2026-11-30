@@ -233,7 +233,7 @@
 
     .hero-botoes { display: grid; grid-template-columns: 1fr; gap: .75rem; width: 100%; max-width: 26rem; margin-top: 2rem; }
     .hero-botoes .btn { min-height: 3.75rem; font-size: 1.05rem; }
-    @media (min-width: 640px) { .hero-botoes { grid-template-columns: 1fr 1fr; max-width: 40rem; } }
+    @media (min-width: 640px) { .hero-botoes { grid-template-columns: 1fr 1fr; max-width: 40rem; } .hero-botoes .btn-pix { grid-column: 1 / -1; } }
 
     .destaques { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; width: 100%; max-width: 30rem; margin-top: 2.75rem; font-size: .85rem; }
     .destaques dt { color: var(--texto-fraco); }
@@ -327,9 +327,9 @@
 
     /* ---------- Rodapé ---------- */
     .footer { background: #070707; border-top: 1px solid var(--borda); color: var(--texto-suave); }
-    .footer-grade { display: grid; gap: 2.5rem; padding: 3.5rem 0; }
+    .footer-grade { display: grid; gap: 2.5rem; padding-top: 3.5rem; padding-bottom: 3.5rem; }
     @media (min-width: 640px) { .footer-grade { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 1024px) { .footer-grade { grid-template-columns: 1.2fr 1fr 1fr; } }
+    @media (min-width: 1024px) { .footer-grade { grid-template-columns: 1.2fr 1fr .9fr 1fr; } }
     .footer h2 { font-size: 1.1rem; color: var(--branco); margin-bottom: 1rem; }
     .footer p, .footer li, .footer address { font-size: .92rem; font-style: normal; }
     .footer .descricao { margin-top: 1rem; max-width: 22rem; }
@@ -352,6 +352,45 @@
     }
     @media (min-width: 640px) { .aviso { padding-bottom: 1.5rem; } }
     .aviso strong { display: block; margin-bottom: .4rem; color: var(--dourado); font-weight: 600; letter-spacing: .02em; font-size: .85rem; }
+
+    /* ---------- Pix (modal e rodapé) ---------- */
+    button.btn { font: inherit; font-weight: 600; }
+    .modal-pix {
+      width: calc(100% - 2rem); max-width: 25rem; max-height: calc(100dvh - 2rem); overflow-y: auto;
+      margin: auto; padding: 0; border: 1px solid var(--dourado); border-radius: 1.5rem;
+      background: var(--preto); color: var(--branco);
+      box-shadow: 0 0 0 6px rgba(201,162,75,.08), 0 30px 80px -20px rgba(0,0,0,.9);
+    }
+    .modal-pix::backdrop { background: rgba(0,0,0,.75); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .modal-pix[open] { animation: surgir .25s ease; }
+    @keyframes surgir { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+    .modal-pix .corpo { position: relative; padding: 2rem 1.5rem 1.5rem; }
+    .modal-pix .x {
+      position: absolute; top: .75rem; right: .75rem;
+      display: flex; align-items: center; justify-content: center;
+      width: 2.75rem; height: 2.75rem; border-radius: 50%;
+      background: transparent; border: 0; color: var(--texto-suave); cursor: pointer;
+    }
+    .modal-pix .x:hover { background: rgba(255,255,255,.06); color: var(--branco); }
+    .modal-pix .x svg { width: 1.4rem; height: 1.4rem; }
+    .modal-pix .selo-pix {
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;
+      width: 3.5rem; height: 3.5rem; border-radius: 1rem;
+      background: var(--dourado-fundo); border: 1px solid var(--borda); color: var(--dourado);
+    }
+    .modal-pix .selo-pix svg { width: 1.8rem; height: 1.8rem; }
+    .modal-pix h2 { text-align: center; font-size: 1.75rem; color: var(--dourado); }
+    .dados-pix { margin: 1.5rem 0; display: grid; gap: .6rem; }
+    .dados-pix div { padding: .75rem 1rem; border-radius: .9rem; background: var(--preto-2); border: 1px solid rgba(255,255,255,.07); }
+    .dados-pix dt { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-fraco); }
+    .dados-pix dd { margin: .15rem 0 0; font-weight: 600; font-size: 1.05rem; overflow-wrap: anywhere; }
+    .dados-pix dd.chave { color: var(--dourado-claro); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+    .modal-pix .acoes { display: grid; gap: .6rem; }
+    .modal-pix .acoes .btn { width: 100%; }
+    .btn-copiar.copiado { background: var(--whatsapp); color: #0B0B0B; box-shadow: none; }
+    .pix-rodape .chave { margin-top: .2rem; color: var(--branco); font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .pix-rodape .btn { margin-top: 1rem; min-height: 3rem; padding: .6rem 1.2rem; font-size: .9rem; }
+    html.modal-aberto { overflow: hidden; }
 
     /* ---------- WhatsApp flutuante ---------- */
     .wpp-flutuante {
@@ -482,6 +521,10 @@
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--dourado)"><use href="#i-local" /></svg>
             Como chegar
           </a>
+          <button type="button" class="btn btn-contorno btn-pix" data-abrir-pix aria-haspopup="dialog" aria-controls="modal-pix">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--dourado)"><use href="#i-pix" /></svg>
+            Pix
+          </button>
         </div>
 
         <dl class="destaques">
@@ -667,6 +710,17 @@
         </address>
       </div>
 
+      <div class="pix-rodape">
+        <h2>Pague com Pix</h2>
+        <p>Chave (celular)</p>
+        <p class="chave">(11) 94820-7202</p>
+        <p>Tôa Tôa Narguile LTDA</p>
+        <button type="button" class="btn btn-ouro btn-copiar" data-copiar-pix>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-copiar" /></svg>
+          <span class="txt">Copiar chave Pix</span>
+        </button>
+      </div>
+
       <div>
         <h2>Horários</h2>
         <ul>
@@ -684,6 +738,32 @@
     </div>
   </footer>
 
+  <!-- Modal do Pix -->
+  <dialog class="modal-pix" id="modal-pix" aria-labelledby="titulo-pix">
+    <div class="corpo">
+      <button type="button" class="x" data-fechar-pix aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      <span class="selo-pix" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-pix" /></svg>
+      </span>
+      <h2 id="titulo-pix">Pague com Pix</h2>
+      <dl class="dados-pix">
+        <div><dt>Tipo de chave</dt><dd>Celular</dd></div>
+        <div><dt>Chave</dt><dd class="chave">(11) 94820-7202</dd></div>
+        <div><dt>Favorecido</dt><dd>Tôa Tôa Narguile LTDA</dd></div>
+      </dl>
+      <div class="acoes">
+        <button type="button" class="btn btn-ouro btn-copiar" data-copiar-pix>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-copiar" /></svg>
+          <span class="txt">Copiar chave Pix</span>
+        </button>
+        <button type="button" class="btn btn-contorno" data-fechar-pix>Fechar</button>
+      </div>
+      <p class="sr-only" id="aviso-pix" aria-live="polite"></p>
+    </div>
+  </dialog>
+
   <!-- WhatsApp flutuante -->
   <a href="https://wa.me/5511948207202?text=Olá!%20Vim%20pelo%20site%20da%20Tôa%20Tôa" target="_blank" rel="noopener noreferrer" class="wpp-flutuante" id="wpp-flutuante" aria-hidden="true" tabindex="-1" aria-label="Falar com a Tôa Tôa pelo WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-whatsapp" /></svg>
@@ -694,6 +774,9 @@
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.35-.2-3.56.93.95-3.47-.22-.36A9.43 9.43 0 0 1 2.6 12.05c0-5.2 4.24-9.44 9.46-9.44 2.52 0 4.9.99 6.68 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.2-4.24 9.44-9.45 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.05c0 2 .52 3.96 1.52 5.68L.58 23.62l6.03-1.58a11.33 11.33 0 0 0 5.43 1.38h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.32-8.03" /></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" /></symbol>
     <symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></symbol>
+    <symbol id="i-pix" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9 9-9Z" /><path d="M8 8l4 4 4-4M8 16l4-4 4 4" /></symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
     <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9L12 2.8Z" /></symbol>
   </svg>
 
@@ -782,7 +865,7 @@
       var btnMenu = document.getElementById('btn-menu');
       var wpp = document.getElementById('wpp-flutuante');
       var heroBotoes = document.querySelector('.hero-botoes');
-      var outrosBotoes = document.querySelectorAll('main a.btn, footer .sociais a');
+      var outrosBotoes = document.querySelectorAll('main .btn, footer .btn, footer .sociais a');
       /* Área ocupada pelo botão flutuante (com folga de 8px); some se algum botão passar por baixo */
       function cobreAlgumBotao() {
         var cs = getComputedStyle(wpp), folga = 8;
@@ -830,6 +913,74 @@
         }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
         reveals.forEach(function (el) { obs.observe(el); });
       }
+
+      /* ---------- Pix ---------- */
+      var CHAVE_PIX = '11948207202';
+      var modal = document.getElementById('modal-pix');
+      var avisoPix = document.getElementById('aviso-pix');
+      var ultimoFoco = null;
+
+      function abrirPix() {
+        ultimoFoco = document.activeElement;
+        if (typeof modal.showModal === 'function') modal.showModal();
+        else modal.setAttribute('open', '');
+        document.documentElement.classList.add('modal-aberto');
+      }
+      function fecharPix() {
+        if (typeof modal.close === 'function' && modal.open) modal.close();
+        else modal.removeAttribute('open');
+      }
+      modal.addEventListener('close', function () {
+        document.documentElement.classList.remove('modal-aberto');
+        if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+      });
+      document.querySelectorAll('[data-abrir-pix]').forEach(function (b) { b.addEventListener('click', abrirPix); });
+      document.querySelectorAll('[data-fechar-pix]').forEach(function (b) { b.addEventListener('click', fecharPix); });
+      /* Clique no fundo escuro fecha */
+      modal.addEventListener('click', function (e) { if (e.target === modal) fecharPix(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.hasAttribute('open')) fecharPix(); });
+
+      function copiarTexto(texto) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(texto).catch(function () { return copiarAntigo(texto); });
+        }
+        return copiarAntigo(texto);
+      }
+      function copiarAntigo(texto) {
+        return new Promise(function (ok, erro) {
+          var ta = document.createElement('textarea');
+          ta.value = texto; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+          (modal.open ? modal : document.body).appendChild(ta);
+          ta.select(); ta.setSelectionRange(0, texto.length);
+          var deu = false;
+          try { deu = document.execCommand('copy'); } catch (e) {}
+          ta.remove();
+          deu ? ok() : erro();
+        });
+      }
+      document.querySelectorAll('[data-copiar-pix]').forEach(function (btn) {
+        var txt = btn.querySelector('.txt');
+        var icone = btn.querySelector('use');
+        var timer;
+        btn.addEventListener('click', function () {
+          copiarTexto(CHAVE_PIX).then(function () {
+            txt.textContent = 'Chave copiada!';
+            icone.setAttribute('href', '#i-check');
+            btn.classList.add('copiado');
+            avisoPix.textContent = 'Chave Pix copiada.';
+          }, function () {
+            txt.textContent = 'Copie: ' + CHAVE_PIX;
+          });
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            txt.textContent = 'Copiar chave Pix';
+            icone.setAttribute('href', '#i-copiar');
+            btn.classList.remove('copiado');
+            avisoPix.textContent = '';
+          }, 2000);
+        });
+      });
 
       document.getElementById('ano').textContent = new Date().getFullYear();
     })();
