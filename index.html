@@ -233,7 +233,7 @@
 
     .hero-botoes { display: grid; grid-template-columns: 1fr; gap: .75rem; width: 100%; max-width: 26rem; margin-top: 2rem; }
     .hero-botoes .btn { min-height: 3.75rem; font-size: 1.05rem; }
-    @media (min-width: 640px) { .hero-botoes { grid-template-columns: 1fr 1fr; max-width: 40rem; } .hero-botoes .btn-pix { grid-column: 1 / -1; } }
+    @media (min-width: 640px) { .hero-botoes { grid-template-columns: 1fr 1fr; max-width: 40rem; } }
 
     .destaques { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; width: 100%; max-width: 30rem; margin-top: 2.75rem; font-size: .85rem; }
     .destaques dt { color: var(--texto-fraco); }
@@ -274,6 +274,8 @@
     .item:hover { border-color: var(--borda); background: var(--dourado-fundo); transform: translateY(-2px); }
     .item svg { width: 1.3rem; height: 1.3rem; color: var(--dourado); }
     .centro { margin-top: 3rem; text-align: center; }
+    .par-botoes { display: flex; flex-direction: column; align-items: stretch; gap: .75rem; width: 100%; max-width: 22rem; margin-left: auto; margin-right: auto; }
+    @media (min-width: 640px) { .par-botoes { flex-direction: row; justify-content: center; max-width: none; } }
 
     /* ---------- Horário + Localização ---------- */
     .grade-contato { display: grid; gap: 1.5rem; margin-top: 3rem; }
@@ -322,7 +324,7 @@
     @media (min-width: 640px) { .cta-box h2 { font-size: 2.5rem; } }
     .cta-box h2 span { color: var(--dourado); }
     .cta-box p { position: relative; max-width: 34rem; margin: 1rem auto 0; color: var(--texto-suave); }
-    .cta-box .btn { position: relative; margin-top: 2rem; }
+    .cta-box .par-botoes { position: relative; margin-top: 2rem; }
     .cta-box .tel { margin-top: 1rem; font-size: .9rem; color: var(--texto-fraco); }
 
     /* ---------- Rodapé ---------- */
@@ -446,6 +448,7 @@
           <li><a href="#produtos">O que você encontra</a></li>
           <li><a href="#horarios">Horários</a></li>
           <li><a href="#localizacao">Localização</a></li>
+          <li><a href="https://rapidido.com.br/toatoa" target="_blank" rel="noopener noreferrer">Delivery</a></li>
         </ul>
       </nav>
 
@@ -466,6 +469,7 @@
         <li><a class="link" href="#produtos">O que você encontra</a></li>
         <li><a class="link" href="#horarios">Horários</a></li>
         <li><a class="link" href="#localizacao">Localização</a></li>
+        <li><a class="link" href="https://rapidido.com.br/toatoa" target="_blank" rel="noopener noreferrer">Delivery</a></li>
         <li>
           <a href="https://wa.me/5511948207202?text=Olá!%20Vim%20pelo%20site%20da%20Tôa%20Tôa" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
             <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-whatsapp" /></svg>
@@ -508,6 +512,10 @@
           <a href="https://wa.me/5511948207202?text=Olá!%20Vim%20pelo%20site%20da%20Tôa%20Tôa" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
             <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-whatsapp" /></svg>
             WhatsApp
+          </a>
+          <a href="https://rapidido.com.br/toatoa" target="_blank" rel="noopener noreferrer" class="btn btn-ouro">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-moto" /></svg>
+            Peça delivery
           </a>
           <a href="https://www.instagram.com/toatoadega" target="_blank" rel="noopener noreferrer" class="btn btn-ouro">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-instagram" /></svg>
@@ -588,10 +596,14 @@
           </article>
         </div>
 
-        <div class="centro">
+        <div class="centro par-botoes">
+          <a href="https://rapidido.com.br/toatoa" target="_blank" rel="noopener noreferrer" class="btn btn-ouro">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-moto" /></svg>
+            Peça delivery
+          </a>
           <a href="https://wa.me/5511948207202?text=Olá!%20Vim%20pelo%20site%20da%20Tôa%20Tôa" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
             <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-whatsapp" /></svg>
-            Consultar disponibilidade
+            Consultar no WhatsApp
           </a>
         </div>
       </div>
@@ -668,11 +680,17 @@
           <div class="brilho a" aria-hidden="true"></div>
           <div class="brilho b" aria-hidden="true"></div>
           <h2 id="cta-titulo">Bateu a vontade? <span>Chama a Tôa Tôa.</span></h2>
-          <p>Fale com a gente pelo WhatsApp para saber o que tem disponível hoje.</p>
-          <a href="https://wa.me/5511948207202?text=Olá!%20Vim%20pelo%20site%20da%20Tôa%20Tôa" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-            <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-whatsapp" /></svg>
-            Chamar no WhatsApp
-          </a>
+          <p>Peça pelo delivery ou fale com a gente pelo WhatsApp para saber o que tem disponível hoje.</p>
+          <div class="par-botoes">
+            <a href="https://rapidido.com.br/toatoa" target="_blank" rel="noopener noreferrer" class="btn btn-ouro">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-moto" /></svg>
+              Peça delivery
+            </a>
+            <a href="https://wa.me/5511948207202?text=Olá!%20Vim%20pelo%20site%20da%20Tôa%20Tôa" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+              Chamar no WhatsApp
+            </a>
+          </div>
           <p class="tel">(11) 94820-7202</p>
         </div>
       </div>
@@ -707,6 +725,7 @@
           <p>R. Wilson Ackel, 345 – Guaianazes<br />São Paulo – SP, 08440-270</p>
           <p><a class="link" href="https://wa.me/5511948207202?text=Olá!%20Vim%20pelo%20site%20da%20Tôa%20Tôa" target="_blank" rel="noopener noreferrer">WhatsApp: (11) 94820-7202</a></p>
           <p><a class="link" href="https://www.instagram.com/toatoadega" target="_blank" rel="noopener noreferrer">Instagram: @toatoadega</a></p>
+          <p><a class="link" href="https://rapidido.com.br/toatoa" target="_blank" rel="noopener noreferrer">Delivery: rapidido.com.br/toatoa</a></p>
         </address>
       </div>
 
@@ -774,6 +793,7 @@
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.35-.2-3.56.93.95-3.47-.22-.36A9.43 9.43 0 0 1 2.6 12.05c0-5.2 4.24-9.44 9.46-9.44 2.52 0 4.9.99 6.68 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.2-4.24 9.44-9.45 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.05c0 2 .52 3.96 1.52 5.68L.58 23.62l6.03-1.58a11.33 11.33 0 0 0 5.43 1.38h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.32-8.03" /></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" /></symbol>
     <symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></symbol>
+    <symbol id="i-moto" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="2.5" /><circle cx="18.5" cy="17.5" r="2.5" /><path d="M8 17.5h6.5l2.5-5.5h-3.5" /><path d="M14 6.5h2.5l2 6" /><path d="M2.5 12.5h7l2 5" /><rect x="3" y="7.5" width="5" height="5" rx="1" /></symbol>
     <symbol id="i-pix" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9 9-9Z" /><path d="M8 8l4 4 4-4M8 16l4-4 4 4" /></symbol>
     <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
@@ -872,8 +892,8 @@
         var lado = parseFloat(cs.width);
         var dir = window.innerWidth - parseFloat(cs.right) + folga;
         var esq = dir - lado - folga * 2;
-        var baixo = window.innerHeight - parseFloat(cs.bottom) + folga;
-        var cima = baixo - lado - folga * 2;
+        var baixo = window.innerHeight; /* até a borda da tela: cobre também a animação de entrada */
+        var cima = window.innerHeight - parseFloat(cs.bottom) - lado - folga;
         for (var i = 0; i < outrosBotoes.length; i++) {
           var r = outrosBotoes[i].getBoundingClientRect();
           if (r.width && r.left < dir && r.right > esq && r.top < baixo && r.bottom > cima) return true;
